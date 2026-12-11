@@ -1,6 +1,9 @@
 # Decision log for the design system, shown on its Governance page.
 # Add a line for every design decision Gianluca makes, newest first. Month and year only.
 - when: Nov 2026
+  decision: "Agents run only when Gianluca starts them. A session may suggest a run, never start one, and Claude Code asks him to approve every launch of the navigation agent."
+  why: "A person stays in the loop: he judges when a sweep is worth running, and nothing runs on a schedule or by itself."
+- when: Nov 2026
   decision: "Cards carry no decorative accent line. The plain card (white, a hairline border and soft corners, as on gianlucacaico.com's engagement cards) replaces the cards with a coloured top line, on both sites. A coloured edge stays only where it means something: the bracket that groups a subset, the outcome line inside a card and the pull quote."
   why: "The top lines were decoration. The site's own cards are simpler and read better, and the bracket's edge earns its place because it shows the cards inside belong to the role above."
 - when: Nov 2026
