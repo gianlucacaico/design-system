@@ -256,6 +256,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .work-body .sum{margin:12px 0 0; font-size:0.9rem; color:var(--muted);}
 .work-cta{margin-top:auto; padding-top:18px; font-size:0.88rem; font-weight:700; color:var(--accent-ink); text-decoration:none;}
 .work-cta:hover{text-decoration:underline;}
+/* A published case study opens from the orange button; "Request the case study" stays the text link above.
+   Ink text keeps it readable on the orange, on any surface. */
+.work-cta.work-cta-read{align-self:flex-start; display:inline-flex; align-items:center; padding:9px 18px; border-radius:var(--r-pill); background:var(--amber); color:var(--ink); transition:background .18s ease, transform .18s ease;}
+.work-cta.work-cta-read:hover, .work-cta.work-cta-read:focus-visible{background:var(--amber-deep); text-decoration:none; transform:translateY(-1px);}
+.work-body .tags:has(+ .work-cta-read){margin-bottom:18px;}
 
 .next-post{display:block; padding:22px 24px; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none; color:inherit; background:var(--surface); transition:border-color .2s, transform .2s, box-shadow .2s;}
 .next-post:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--lift);}

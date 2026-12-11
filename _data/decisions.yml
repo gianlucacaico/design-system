@@ -1,6 +1,9 @@
 # Decision log for the design system, shown on its Governance page.
 # Add a line for every design decision Gianluca makes, newest first. Month and year only.
 - when: Dec 2026
+  decision: "A published case study opens from an orange button: \"Read the case study\", amber with ink text and the deeper amber on hover (<code>.work-cta-read</code>). \"Request the case study\", for one that is not published, stays the violet text link."
+  why: "Readers can see at a glance which case studies they can open now. Dark text keeps the orange readable, which orange text on white is not."
+- when: Dec 2026
   decision: "No accent lines. Cards, panels and callouts never carry a coloured top or left edge, on either site: the bracket and the outcome lines inside cards lose theirs too. Tell things apart by tint, weight or a label instead. The pull quote's left rule is the only coloured edge left."
   why: "The coloured edges were decoration, not meaning. A tint, a weight or a label does the same job more quietly, and the plain card (white, a hairline border and soft corners) is the house card on both sites."
 - when: Nov 2026
