@@ -1,0 +1,40 @@
+{%- comment -%}
+  A code panel under every .spec on the component pages, filled from the component's live markup
+  when opened, so it can't go stale. Copy puts that markup on the clipboard.
+{%- endcomment -%}
+<script>
+  (function(){
+    function clean(stage){
+      var copy = stage.cloneNode(true);
+      copy.querySelectorAll('.lens').forEach(function(l){ l.remove(); });
+      copy.querySelectorAll('.has-lens').forEach(function(s){ s.classList.remove('has-lens'); });
+      var lines = copy.innerHTML.replace(/ class=""/g, '').split('\n').filter(function(l){ return l.trim(); });
+      var indent = Math.min.apply(null, lines.map(function(l){ return l.match(/^ */)[0].length; }));
+      return lines.map(function(l){ return l.slice(indent); }).join('\n');
+    }
+
+    function copyText(text, btn){
+      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1600); }
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(done, fallback);
+      fallback();
+      function fallback(){
+        var t = document.createElement('textarea');
+        t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        t.remove();
+      }
+    }
+
+    document.querySelectorAll('.spec').forEach(function(spec){
+      var stage = spec.querySelector('.spec-stage');
+      var d = document.createElement('details');
+      d.className = 'spec-code';
+      d.innerHTML = '<summary>Code</summary><div class="code-box"><pre></pre><button type="button" class="btn-ghost">Copy</button></div>';
+      var pre = d.querySelector('pre');
+      d.addEventListener('toggle', function(){ if (d.open) pre.textContent = clean(stage); });
+      d.querySelector('button').addEventListener('click', function(){ copyText(clean(stage), this); });
+      stage.after(d);
+    });
+  })();
+</script>

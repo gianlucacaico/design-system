@@ -37,8 +37,10 @@ The same as the main site: Australian English, never an em dash anywhere (copy, 
 | `playground.html`, `use.html` | The playground; "Use it anywhere" (the one-line plug-in, your theme, the tokens) | `/design-system/playground`, `/use` |
 | `workflows.html` | Workflow library: every skill, harness, hook and workflow behind both sites, as tool-agnostic templates | `/design-system/workflows` |
 | `demo.html` | Every component, loading only the kit. Also what the playground shows | `/design-system/demo` |
+| `case-study.html`, `diagrams.html` | The case study page's parts in reading order, and the diagrams that carry its story, each with its code | `/design-system/case-study`, `/diagrams` |
 | `_includes/gc.css` | The kit stylesheet's source. Tokens are filled in from `_data/kit.yml` at build time | Build only |
-| `_includes/gc.js` | The kit script's source: segmented controls and their sliding lens | Build only |
+| `_includes/gc.js` | The kit script's source: segmented controls and their sliding lens, case study boards that reveal in order, and full screen for live embeds | Build only |
+| `_includes/spec-style.html`, `_includes/spec-code.html` | The component spec layout and the script that fills each spec's Code panel from its live markup, shared by the demo and the case study pages | Build only |
 | `v1/gc.css`, `v1/gc.js` | Version 1 of the kit, the address pages should use. Each is one line that includes the source | `/design-system/v1/gc.css`, `/v1/gc.js` |
 | `gc.css`, `gc.js` | The latest kit, built from the same source. The demo and docs use it | `/design-system/gc.css`, `/gc.js` |
 | `tokens.json` | The kit's colour, card art and layout tokens as JSON (W3C design tokens layout), built from `_data/kit.yml`. gianlucacaico.com's drift check reads it, so keep its shape stable | `/design-system/tokens.json` |
@@ -49,7 +51,7 @@ The same as the main site: Australian English, never an em dash anywhere (copy, 
 | `_data/nav.yml` | Every page, in three groups (The model, The standard, Use it): name, short name, address, summary, opening paragraph and figure. The header menu, phone menu, home page cards, page heads and footer site map are all built from it | Build only |
 | `_layouts/sub.html` | A sub-page: breadcrumb trail, group, name, figure and opening paragraph from `_data/nav.yml`, then the page's content | Build only |
 | `_includes/counts.html`, `_includes/figure.html` | Figures counted from the data files (tokens, decisions, templates and so on), and the figure shown on a page's card and head | Build only |
-| `_layouts/default.html` | Page shell: head with link preview tags, the header that stays on screen (every page on desktop, a Menu button below 1080px), footer (site map of every page plus gianlucacaico.com's main pages), scripts | Build only |
+| `_layouts/default.html` | Page shell: head with link preview tags, the header that stays on screen (every page on desktop, a Menu button below 1120px; the two case study pages share one item there, "Case studies", through `menu_under` in `_data/nav.yml`), footer (site map of every page plus gianlucacaico.com's main pages), scripts | Build only |
 | `assets/docs.css`, `assets/docs.js` | Docs-only styles (built on the kit's tokens), and the script for the playground (its settings are kept in the browser for "Use it anywhere"), the operating model switch, the phone menu, and sending old `#section` addresses on the home page to their new page | Published |
 | `assets/avatar.webp`, `assets/og-image.jpg` | Copies of the main site's avatar and link preview image | Published |
 | `assets/sample-artwork.svg`, `assets/sample-pictogram.svg` | Generic sample post artwork (1200x630) and project pictogram (240x156) for the demo and the Imagery diagrams. No client content | Published |
@@ -61,9 +63,10 @@ The same as the main site: Australian English, never an em dash anywhere (copy, 
 - **The kit.** Class names match gianlucacaico.com (`.btn-pill`, `.glass`, `.seg`, `.work-card` and so on), so markup copied from the site works here. Components use roles rather than raw colours: `--accent`, `--accent-deep`, `--accent-2`, `--accent-ink`, `--surface`, `--strong`. Every radius scales with `--round` and glass blur with `--glass-blur`. `data-surface="dark"` on `<html>` or any block remaps the neutrals for dark.
 - **Cards follow the site.** Plain cards (`.ev-outcomes`, `.roles`, `.eng`, `.cred-group`, `.m-panel`), the bracket (`.bracket`, a soft panel that groups a subset), the dashed card (`.parallel`) and the photo card (`.personal`). No accent lines: no card, panel or callout carries a coloured top or left edge, the bracket and outcome lines included; the pull quote's rule is the only one (decision log, December 2026).
 - **Case study links follow the site.** On a work card, a published case study opens from the orange button (`.work-cta.work-cta-read`: amber with ink text, the deeper amber on hover). "Request the case study" stays the text link (`.work-cta`). Decision log, December 2026.
+- **Case study components follow the site.** The case study page (`.cs-head`, `.cs-hero`, `dl.cs-meta`, `ol.cs-glance`, `.cs-step`, `.cs-fig`, `.cs-shot`, `.cs-embed`, `.cs-ask`) and its diagrams (`.cs-key`, `.cs-stages`, `.cs-bars`, `.cs-compare`, `.cs-split`, `.cs-ledger`, `.cs-modes`, `.cs-board`, `.cs-flowboard`, `.cs-model`, `.cs-blueprint`) use gianlucacaico.com's class names and markup, recoloured with the kit's roles. They live on their own pages rather than the demo, which is already long. Examples use placeholder copy and figures labelled as examples, never a client's.
 - **The docs are built from the kit.** The layout loads `gc.css`, then `assets/docs.css` for the docs-only `sys-*` and `ds-*` classes.
 - **The playground.** `assets/docs.js` posts `{type: 'gc-kit-theme', vars, surface}` to the demo frame. The demo applies it and posts back `{type: 'gc-kit-size', height}` so the frame fits. This works wherever the demo is hosted.
-- **Code panels.** Each demo component's Code panel is filled from its live markup, so it cannot go stale.
+- **Code panels.** Each component's Code panel, on the demo and the case study pages, is filled from its live markup (`_includes/spec-code.html`), so it cannot go stale.
 
 ## Imagery
 

@@ -1,0 +1,143 @@
+---
+layout: sub
+permalink: /case-study
+main_id: case-study-kit
+title: "Case study page | Design system | Gianluca Caico"
+description: "Every part of a case study page, in the order a reader meets it: the outcome first, then the details, the key line and the story."
+---
+{%- comment -%}
+  The parts of a case study page, as on gianlucacaico.com/work/<slug>, in reading order.
+  Placeholder copy and figures only, labelled as examples. Never a client's name or result.
+  Each component's code panel is filled from its live markup (spec-code.html).
+{%- endcomment -%}
+{% include spec-style.html %}
+<style>
+  /* This page only: let prose inside a stage use the stage's full width, with no gap above the request strip */
+  .spec-stage > .prose{max-width:none;}
+  .spec-stage .cs-ask{margin-top:0;}
+</style>
+  <section class="section ds-body" id="case-study-page">
+    <div class="wrap">
+
+    <article class="spec" id="cs-hero">
+      <div class="spec-head">
+        <h2>Outcome hero</h2>
+        <p>The outcome first: a headline a reader can repeat, one or two sentences of context, then up to four figures. The colour field is the project's card art, with its pictogram behind the words.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <div class="cs-hero" style="--art:var(--art-fs)">
+          <img class="cs-pic" src="{{ '/assets/sample-pictogram.svg' | relative_url }}" width="240" height="156" alt="">
+          <p class="cs-eyebrow">Case study &middot; Brand</p>
+          <h1>The outcome, as a headline a reader can repeat</h1>
+          <p class="cs-lede">One or two sentences: who it was for, what changed and how quickly. Keep it under 40 words.</p>
+          <dl class="cs-outcomes" aria-label="Outcomes">
+            <div><dt>400+</dt><dd>example claims, each traced to a source</dd></div>
+            <div><dt>4 weeks</dt><dd>example time to a target state</dd></div>
+            <div><dt>16</dt><dd>example opportunities</dd></div>
+            <div><dt>8</dt><dd>example design principles</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-meta">
+      <div class="spec-head">
+        <h2>Details</h2>
+        <p>Client, industry, year and role, in one quiet line under the hero. Say what you did, without overclaiming.</p>
+      </div>
+      <div class="spec-stage paper">
+        <dl class="cs-meta">
+          <div><dt>Client</dt><dd>Brand</dd></div>
+          <div><dt>Industry</dt><dd>Industry</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>My role</dt><dd>What you did, in a few words</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-glance">
+      <div class="spec-head">
+        <h2>At a glance</h2>
+        <p>The key line in four cards: problem, strategy, action and result, one sentence each. Each card links to its section, and the result is the dark one. Numbers count themselves.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <ol class="cs-glance" aria-label="The case study at a glance">
+          <li><a href="#problem"><span class="k">Problem</span><span>What was broken, and for whom, in one sentence.</span></a></li>
+          <li><a href="#strategy"><span class="k">Strategy</span><span>The choice that changed the approach.</span></a></li>
+          <li><a href="#action"><span class="k">Action</span><span>What was built or run, and with whom.</span></a></li>
+          <li><a href="#result"><span class="k">Result</span><span>What changed, with the figure that proves it.</span></a></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-step">
+      <div class="spec-head">
+        <h2>Section labels</h2>
+        <p>The story follows the key line. Each part opens with a numbered label, a short headline and a lead sentence, inside <code>.prose.cs-prose</code>. Then text, then a diagram or a screenshot, so the idea reads without the words.</p>
+      </div>
+      <div class="spec-stage paper">
+        <div class="prose cs-prose">
+          <p class="cs-step" id="problem">Problem</p>
+          <h2>A short headline for the problem</h2>
+          <p>A lead sentence that says what was at stake.</p>
+          <p class="cs-step" id="strategy">Strategy</p>
+          <h2>A short headline for the strategy</h2>
+          <p>A lead sentence that says what changed in the approach.</p>
+          <p class="cs-step" id="action">Action</p>
+          <h2>A short headline for the action</h2>
+          <p>A lead sentence that says what was done.</p>
+          <p class="cs-step" id="result">Result</p>
+          <h2>A short headline for the result</h2>
+          <p>A lead sentence that says what it achieved.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-figure">
+      <div class="spec-head">
+        <h2>Figure and screenshot</h2>
+        <p>Show the work itself: a real screenshot, cropped clear of titles, logos and names, with one line saying what to notice. Add <code>cs-wide</code> to the figure to break out of the text column on a case study page.</p>
+      </div>
+      <div class="spec-stage paper">
+        <figure class="cs-fig">
+          <img class="cs-shot" src="{{ '/assets/sample-artwork.svg' | relative_url }}" width="1200" height="630" alt="A sample image standing in for a screenshot of the work">
+          <figcaption>One line on what this shows and why it matters.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-embed">
+      <div class="spec-head">
+        <h2>Live embed</h2>
+        <p>A live artefact, such as an interactive blueprint, in a frame. Open full screen fills the screen, and Esc or Close comes back. On phones a cover opens it full screen, so the frame never traps scrolling. Here it holds the Kit demo.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig cs-embed">
+          <div class="cs-embed-frame">
+            <iframe src="{{ '/demo' | relative_url }}" title="The kit demo, shown live in a frame" loading="lazy"></iframe>
+            <button type="button" class="cs-embed-cover" data-embed-open aria-expanded="false"><span class="btn-pill">Explore it full screen</span></button>
+            <button type="button" class="btn-pill cs-embed-close" data-embed-close>Close full screen</button>
+          </div>
+          <figcaption class="cs-embed-bar"><span>One line on what the artefact is and what to try in it.</span><button type="button" class="btn-ghost" data-embed-open aria-expanded="false">Open full screen</button></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-ask">
+      <div class="spec-head">
+        <h2>Request strip</h2>
+        <p>The story ends with one ask: what the full version holds, and how to get it.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <div class="prose">
+          <div class="cs-ask">
+            <p><strong>Want the detail behind the numbers?</strong> One line on what the full case study holds and why it is shared privately.</p>
+            <a class="btn-pill" href="#cs-ask">Request the full case study</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    </div>
+  </section>
+{% include spec-code.html %}
