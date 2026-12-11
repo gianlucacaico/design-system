@@ -252,7 +252,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .work-meta span + span::before{content:"\00B7"; margin:0 7px; opacity:0.7;}
 .work-body{display:flex; flex-direction:column; flex:1; padding:20px 22px 22px;}
 .work-body h3{font-size:var(--fs-h3);}
-.work-outcome{margin:12px 0 0; padding-left:10px; border-left:2px solid var(--accent); font-weight:600; font-size:0.92rem; line-height:1.45;}
+.work-outcome{margin:12px 0 0; font-weight:600; font-size:0.92rem; line-height:1.45;}
 .work-body .sum{margin:12px 0 0; font-size:0.9rem; color:var(--muted);}
 .work-cta{margin-top:auto; padding-top:18px; font-size:0.88rem; font-weight:700; color:var(--accent-ink); text-decoration:none;}
 .work-cta:hover{text-decoration:underline;}
@@ -274,7 +274,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .eng-client{display:block; font-weight:700; font-size:1.02rem;}
 .eng-meta{display:block; font-size:0.78rem; color:var(--faint); font-weight:500; margin-top:1px;}
 .eng-title{display:block; font-size:0.88rem; color:var(--muted); margin-top:8px;}
-.eng-outcome{display:block; margin-top:12px; padding-left:10px; border-left:2px solid var(--accent); font-size:0.88rem; font-weight:600; line-height:1.4;}
+.eng-outcome{display:block; margin-top:12px; font-size:0.88rem; font-weight:600; line-height:1.4;}
 .eng-detail{margin:0; padding:0 16px 16px; font-size:0.88rem; color:var(--muted); line-height:1.55;}
 
 .cred-group{border:1px solid var(--border); border-radius:var(--r-md); padding:22px 24px; background:var(--surface);}
@@ -287,8 +287,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .c-when{font-size:0.8rem; color:var(--faint); font-weight:500; white-space:nowrap;}
 
 /* Plain cards: the house card, as gianlucacaico.com's engagement cards without the plus (the same card as
-   .roles below). Cards carry no accent line: a coloured edge only marks a subset (.bracket) or the outcome
-   line inside a card. Add .practice-points for the same grid as plain text columns, with no card. */
+   .roles below). Cards carry no accent line: no coloured top or left edge on any card, panel or callout
+   (the pull quote's rule is the only one). Add .practice-points for the same grid as plain text columns, with no card. */
 .ev-outcomes{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;}
 .ev-outcomes > div{padding:16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm);}
 .ev-outcomes h3{font-size:1.02rem;}
@@ -296,9 +296,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .ev-outcomes.practice-points{gap:40px;}
 .ev-outcomes.practice-points > div{padding:0; background:none; border:0; border-radius:0;}
 
-/* Bracket: groups a subset inside a larger item, like the engagements led inside one role. The accent edge
-   says the cards belong to the item above, which is why it is the only card with a coloured edge. */
-.bracket{background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--r-md); padding:22px 22px 24px;}
+/* Bracket: groups a subset inside a larger item, like the engagements led inside one role. Its soft panel
+   does the grouping: like every card, it has no coloured edge. */
+.bracket{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); padding:22px 22px 24px;}
 .bracket-head{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px 20px; margin-bottom:18px;}
 .bracket-label{font-size:0.95rem; font-weight:700;}
 .bracket-label small{display:block; font-size:0.8rem; font-weight:500; color:var(--muted);}
