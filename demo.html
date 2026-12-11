@@ -30,38 +30,18 @@ description: "Every component in the GC kit, built from one stylesheet and one s
 <meta name="twitter:image" content="{{ '/assets/og-image.jpg' | absolute_url }}">
 <script>if (window.self !== window.top) document.documentElement.classList.add('is-framed');</script>
 <link rel="stylesheet" href="{{ '/gc.css' | relative_url }}">
+{% include spec-style.html %}
 <style>
-  /* Demo page layout only, built from the kit's own tokens */
-  .demo{padding:0 0 80px;}
-  .demo-eyebrow{margin:28px 0 12px;}
-  .spec{padding:32px 0; border-top:1px solid var(--border); scroll-margin-top:16px;}
-  .spec:first-child{border-top:0;}
-  .spec-head h2{font-size:1.15rem;}
-  .spec-head p{margin:4px 0 0; max-width:var(--max); font-size:0.92rem; color:var(--muted);}
-  .spec-stage{margin-top:16px; padding:24px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); display:flex; flex-direction:column; align-items:flex-start; gap:16px;}
-  .spec-stage > *{margin-top:0; margin-bottom:0; max-width:100%;}
-  .spec-stage.fill{align-items:stretch;}
-  .spec-stage.bare{padding:0; overflow:hidden; background:var(--paper);}
-  .spec-stage.paper{background:var(--paper);}
-  .spec-stage.on-colour{background:radial-gradient(60% 90% at 15% 25%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%), radial-gradient(55% 80% at 85% 75%, color-mix(in srgb, var(--accent-2) 50%, transparent), transparent 70%), var(--panel);}
+  /* Demo page only, built from the kit's own tokens */
   .glass-note{margin:2px 0 0; font-size:0.85rem; color:var(--muted);}
   .row{display:flex; flex-wrap:wrap; align-items:center; gap:12px;}
   .surface-demo{padding:28px; border-radius:var(--r-md);}
   .surface-demo h3{margin-top:4px; font-size:1.25rem; max-width:560px;}
   .surface-demo p{color:var(--muted); max-width:560px;}
-  .spec-code{margin-top:10px;}
-  .spec-code summary{display:inline-flex; align-items:center; gap:6px; list-style:none; cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--accent-ink);}
-  .spec-code summary::-webkit-details-marker{display:none;}
-  .spec-code summary::before{content:'+'; font-size:1.05rem; line-height:1; transition:transform .2s ease;}
-  .spec-code[open] summary::before{transform:rotate(45deg);}
-  .code-box{position:relative; margin-top:10px;}
-  .code-box pre{margin:0; padding:16px 18px; max-height:340px; overflow:auto; border-radius:var(--r-sm); background:#0A2540; color:#E6EAF2; font:0.76rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre;}
-  .code-box .btn-ghost{position:absolute; top:8px; right:8px; padding:4px 12px; font-size:0.75rem;}
   .is-framed body{background:transparent;}
   .is-framed .demo-head{display:none;}
   .is-framed .demo.wrap{padding:6px 24px 24px;}
   @media (max-width:760px){
-    .spec-stage{padding:18px;}
     .is-framed .demo.wrap{padding:0 16px 16px;}
   }
 </style>
@@ -501,7 +481,7 @@ description: "Every component in the GC kit, built from one stylesheet and one s
 </main>
 <script src="{{ '/gc.js' | relative_url }}"></script>
 <script>
-  /* Demo only: a status line for the filter, and a code panel under each component */
+  /* Demo only: the playground link and a status line for the filter. Code panels come from spec-code.html. */
   (function(){
     // Inside the design system playground: take its settings, and report this page's height.
     if (document.documentElement.classList.contains('is-framed')){
@@ -522,40 +502,8 @@ description: "Every component in the GC kit, built from one stylesheet and one s
     document.querySelector('#segmented .seg').addEventListener('gc:change', function(e){
       status.textContent = e.detail.value === 'All' ? 'Showing all 12 projects' : 'Showing ' + e.detail.value;
     });
-
-    function clean(stage){
-      var copy = stage.cloneNode(true);
-      copy.querySelectorAll('.lens').forEach(function(l){ l.remove(); });
-      copy.querySelectorAll('.has-lens').forEach(function(s){ s.classList.remove('has-lens'); });
-      var lines = copy.innerHTML.replace(/ class=""/g, '').split('\n').filter(function(l){ return l.trim(); });
-      var indent = Math.min.apply(null, lines.map(function(l){ return l.match(/^ */)[0].length; }));
-      return lines.map(function(l){ return l.slice(indent); }).join('\n');
-    }
-
-    function copyText(text, btn){
-      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1600); }
-      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(done, fallback);
-      fallback();
-      function fallback(){
-        var t = document.createElement('textarea');
-        t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); done(); } catch (err) {}
-        t.remove();
-      }
-    }
-
-    document.querySelectorAll('.spec').forEach(function(spec){
-      var stage = spec.querySelector('.spec-stage');
-      var d = document.createElement('details');
-      d.className = 'spec-code';
-      d.innerHTML = '<summary>Code</summary><div class="code-box"><pre></pre><button type="button" class="btn-ghost">Copy</button></div>';
-      var pre = d.querySelector('pre');
-      d.addEventListener('toggle', function(){ if (d.open) pre.textContent = clean(stage); });
-      d.querySelector('button').addEventListener('click', function(){ copyText(clean(stage), this); });
-      stage.after(d);
-    });
   })();
 </script>
+{% include spec-code.html %}
 </body>
 </html>

@@ -1,0 +1,29 @@
+{%- comment -%}
+  Layout for the component pages (Kit demo, Case study page, Case study diagrams): each component
+  is a .spec with a heading, a stage that shows it live, and a code panel under it (spec-code.html).
+{%- endcomment -%}
+<style>
+  .demo{padding:0 0 80px;}
+  .demo-eyebrow{margin:28px 0 12px;}
+  .spec{padding:32px 0; border-top:1px solid var(--border); scroll-margin-top:16px;}
+  .spec:first-child{border-top:0;}
+  .spec-head h2{font-size:1.15rem;}
+  .spec-head p{margin:4px 0 0; max-width:var(--max); font-size:0.92rem; color:var(--muted);}
+  .spec-stage{margin-top:16px; padding:24px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); display:flex; flex-direction:column; align-items:flex-start; gap:16px;}
+  .spec-stage > *{margin-top:0; margin-bottom:0; max-width:100%;}
+  .spec-stage.fill{align-items:stretch;}
+  .spec-stage.bare{padding:0; overflow:hidden; background:var(--paper);}
+  .spec-stage.paper{background:var(--paper);}
+  .spec-stage.on-colour{background:radial-gradient(60% 90% at 15% 25%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%), radial-gradient(55% 80% at 85% 75%, color-mix(in srgb, var(--accent-2) 50%, transparent), transparent 70%), var(--panel);}
+  .spec-code{margin-top:10px;}
+  .spec-code summary{display:inline-flex; align-items:center; gap:6px; list-style:none; cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--accent-ink);}
+  .spec-code summary::-webkit-details-marker{display:none;}
+  .spec-code summary::before{content:'+'; font-size:1.05rem; line-height:1; transition:transform .2s ease;}
+  .spec-code[open] summary::before{transform:rotate(45deg);}
+  .code-box{position:relative; margin-top:10px;}
+  .code-box pre{margin:0; padding:16px 18px; max-height:340px; overflow:auto; border-radius:var(--r-sm); background:#0A2540; color:#E6EAF2; font:0.76rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre;}
+  .code-box .btn-ghost{position:absolute; top:8px; right:8px; padding:4px 12px; font-size:0.75rem;}
+  @media (max-width:760px){
+    .spec-stage{padding:18px;}
+  }
+</style>
