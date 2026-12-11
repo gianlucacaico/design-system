@@ -12,7 +12,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const PAGES = { docs: '', 'operating-model': 'operating-model', governance: 'governance', workflows: 'workflows', foundations: 'foundations', imagery: 'imagery', demo: 'demo', playground: 'playground', use: 'use' };
+const PAGES = { docs: '', 'operating-model': 'operating-model', governance: 'governance', workflows: 'workflows', foundations: 'foundations', imagery: 'imagery', demo: 'demo', 'case-study': 'case-study', diagrams: 'diagrams', playground: 'playground', use: 'use' };
 const SIZES = { mobile: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } };
 const full = process.argv.includes('--full'), live = process.argv.includes('--live');
 

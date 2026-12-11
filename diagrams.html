@@ -1,0 +1,209 @@
+---
+layout: sub
+permalink: /diagrams
+main_id: case-study-diagrams
+title: "Case study diagrams | Design system | Gianluca Caico"
+description: "The diagrams that carry a case study's ideas, so a reader can follow the story from the pictures alone."
+---
+{%- comment -%}
+  The diagrams used inside gianlucacaico.com's case studies, each in a figure with a caption.
+  Placeholder copy and figures only, labelled as examples. Never a client's name or result.
+  Each component's code panel is filled from its live markup (spec-code.html).
+{%- endcomment -%}
+{% include spec-style.html %}
+<style>
+  /* This page only: let prose inside a stage use the stage's full width */
+  .spec-stage > .prose{max-width:none;}
+</style>
+  <section class="section ds-body" id="diagrams">
+    <div class="wrap">
+
+    <article class="spec" id="cs-key">
+      <div class="spec-head">
+        <h2>Legend</h2>
+        <p>A line of keys under a diagram. Coral marks where it breaks, the accent marks the response and the human gate, amber marks agentic work. A plain key takes the text colour.</p>
+      </div>
+      <div class="spec-stage">
+        <ul class="cs-key"><li class="pain">Where it breaks</li><li class="move">The response</li><li class="agent">Agentic lane: the legwork</li><li class="human">Human gate: the judgement</li><li>Anything else</li></ul>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-stages">
+      <div class="spec-head">
+        <h2>Stages</h2>
+        <p>A journey or process as numbered columns. Each stage can carry a line of text, where it breaks, the response and the owner. Set <code>--n</code> to the number of stages. On phones they stack.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig prose">
+          <ol class="cs-stages" style="--n:4">
+            <li><b>First stage</b><span class="q">What happens here, in a few words</span><em class="pain">Where it breaks</em><em class="who">Who owns it</em></li>
+            <li><b>Second stage</b><span class="q">What happens here</span><em class="move">The response</em><em class="who">Who owns it</em></li>
+            <li><b>Third stage</b><span class="q">What happens here</span><em class="pain">Where it breaks</em><em class="move">The response</em></li>
+            <li><b>Fourth stage</b><span class="q">What happens here</span><em class="move">The response</em><em class="who">Who owns it</em></li>
+          </ol>
+          <ul class="cs-key"><li class="pain">Where it breaks</li><li class="move">The response</li></ul>
+          <figcaption>One line on what the stages show.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-bars">
+      <div class="spec-head">
+        <h2>Bars</h2>
+        <p>Two or three values out of 100, side by side. Set <code>--v</code> on each row; add <code>hi</code> to the one that matters.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig">
+          <div class="cs-bars">
+            <div style="--v:22"><span>Example: one path</span><i></i><b>22%</b></div>
+            <div class="hi" style="--v:90"><span>Example: the other path</span><i></i><b>90%</b></div>
+          </div>
+          <figcaption>One line on what the gap means.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-compare">
+      <div class="spec-head">
+        <h2>Before and after</h2>
+        <p>Figures that changed: a label, the figure (strike the old one, arrow, then the new) and a line of meaning.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <div class="cs-compare">
+          <div><span>Time to a decision</span><p><s>Weeks</s><i>&rarr;</i>Days</p><em>example figure</em></div>
+          <div><span>Steps by hand</span><p><s>6</s><i>&rarr;</i>0</p><em>example figure</em></div>
+          <div><span>Teams served</span><p>8+</p><em>example figure</em></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-split">
+      <div class="spec-head">
+        <h2>Panels</h2>
+        <p>Two or three panels side by side, such as what customers see and what the business carries. Make the one that matters most <code>dark</code>.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig prose">
+          <div class="cs-split">
+            <div class="cs-panel"><p class="k">Above the line</p><h3>What customers see</h3><ul><li>The first thing they notice</li><li>The second thing</li><li>The third thing</li></ul></div>
+            <div class="cs-panel dark"><p class="k">Below the line</p><h3>What the business carries</h3><ul><li>The first hidden cost</li><li>The second hidden cost</li><li>The third hidden cost</li></ul></div>
+          </div>
+          <figcaption>One line on why the bottom half matters.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-ledger">
+      <div class="spec-head">
+        <h2>Ledger</h2>
+        <p>A few rows of evidence: the claim, its type and its source. <code>flag</code> marks claims that contradict each other, a dashed type marks a hypothesis, and <code>note</code> says how it was settled.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig">
+          <table class="cs-ledger">
+            <tr><th>Claim</th><th>Type</th><th>Source</th></tr>
+            <tr><td>A claim, written as one sentence</td><td><span class="t">Fact</span></td><td>Interview</td></tr>
+            <tr class="flag"><td>A claim that one source makes</td><td><span class="t">Fact</span></td><td>Data</td></tr>
+            <tr class="flag"><td>A claim from another source that contradicts it</td><td><span class="t">Fact</span></td><td>Observation</td></tr>
+            <tr><td>A claim still to be tested</td><td><span class="t h">Hypothesis</span></td><td>Workshop</td></tr>
+            <tr class="note"><td colspan="3">How the contradiction was settled, in one line.</td></tr>
+          </table>
+          <figcaption>One line on how to read the ledger.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-modes">
+      <div class="spec-head">
+        <h2>Ways of working</h2>
+        <p>Four modes, each with its glyph and one line on what it means.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <dl class="cs-modes">
+          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>Human</dt><dd>People do the work and make the call.</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Automation</dt><dd>A fixed rule runs the same step every time.</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c1-3.3 3.4-5 6-5s5 1.7 6 5"/><path d="M18 3.5c.35 2.3 1.4 3.35 3.7 3.7-2.3.35-3.35 1.4-3.7 3.7-.35-2.3-1.4-3.35-3.7-3.7 2.3-.35 3.35-1.4 3.7-3.7z"/></svg>Augmentation</dt><dd>A person works with an agent at their side.</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>Agency</dt><dd>An agent works a step, and a person checks it.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-board">
+      <div class="spec-head">
+        <h2>Animated board: flow</h2>
+        <p>A board with a heading and a Replay button. With <code>data-anim</code>, its numbered parts (<code>--i</code>) appear in order when it scrolls into view. Inside, a flow: inputs, then rows in one ledger, then the views made from it. With reduced motion it shows complete.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig">
+          <div class="cs-board" data-anim>
+            <div class="cs-board-head"><p>Inputs become sourced rows, rows become views</p><button type="button" class="cs-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg>Replay</button></div>
+            <div class="cs-flowboard">
+              <div class="cs-col"><p>Inputs</p><span class="in" style="--i:1">Workshop</span><span class="in" style="--i:2">Interviews</span><span class="in" style="--i:3">Observation</span></div>
+              <i aria-hidden="true"></i>
+              <div class="cs-col"><p>Ledger: one sourced claim per row</p><span class="row" style="--i:4">A claim from the workshop <em>Fact</em></span><span class="row flag" style="--i:5">A claim that contradicts another <em>Fact</em></span><span class="row" style="--i:6">A claim still to be tested <em>Hypothesis</em></span></div>
+              <i aria-hidden="true"></i>
+              <div class="cs-col"><p>Views, made from the ledger</p><span class="view" style="--i:7">The first view<i></i></span><span class="view" style="--i:8">The second view<i></i></span><span style="--i:9"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Accepted by a person</span></span></div>
+            </div>
+            <ul class="cs-key"><li class="pain">Contradiction: marked and investigated</li></ul>
+          </div>
+          <figcaption>One line on what the board shows.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-model">
+      <div class="spec-head">
+        <h2>Animated board: model</h2>
+        <p>A way of working as a grid: stages across, and for each one what agents prepare, what a person decides and what it produces. The lane names sit on the left on wide screens.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig">
+          <div class="cs-board" data-anim>
+            <div class="cs-board-head"><p>Agents prepare, a person decides what passes</p><button type="button" class="cs-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg>Replay</button></div>
+            <div class="cs-model">
+            <div class="lanes" aria-hidden="true"><span>Stage</span><span>Agentic lane</span><span>Human gate</span><span>Outcome</span></div>
+            <div class="col"><div class="st"><b>Stage 1</b><small>What this stage is for</small></div><div class="ag" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:3">What it produces</div></div>
+            <div class="col"><div class="st"><b>Stage 2</b><small>What this stage is for</small></div><div class="ag" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:6">What it produces</div></div>
+            <div class="col"><div class="st"><b>Stage 3</b><small>What this stage is for</small></div><div class="ag" style="--i:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:9">What it produces</div></div>
+            <div class="col"><div class="st"><b>Stage 4</b><small>What this stage is for</small></div><div class="ag" style="--i:10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:12">What it produces</div></div>
+            <div class="col"><div class="st"><b>Stage 5</b><small>What this stage is for</small></div><div class="ag" style="--i:13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:15">What it produces</div></div>
+            <div class="col"><div class="st"><b>Stage 6</b><small>What this stage is for</small></div><div class="ag" style="--i:16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg>What agents prepare</div><div class="gt" style="--i:17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>What a person decides</div><div class="oc" style="--i:18">What it produces</div></div>
+            </div>
+            <ul class="cs-key"><li class="agent">Agentic lane: the legwork</li><li class="human">Human gate: the judgement</li></ul>
+          </div>
+          <figcaption>One line on how the stages connect.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="spec" id="cs-blueprint">
+      <div class="spec-head">
+        <h2>Service blueprint</h2>
+        <p>Jobs as columns, layers as rows, with the lines of interaction and visibility between them. Rows are told apart by tint. On phones it scrolls sideways with the layer names pinned.</p>
+      </div>
+      <div class="spec-stage fill paper">
+        <figure class="cs-fig prose">
+          <div class="cs-blueprint" tabindex="0" role="region" aria-label="Sample service blueprint. On a phone it scrolls sideways.">
+            <table>
+              <colgroup><col class="lane"><col><col><col></colgroup>
+              <thead><tr><th scope="col">Job to be done</th><th scope="col"><small>01</small>The first job, in the customer's words</th><th scope="col"><small>02</small>The second job</th><th scope="col"><small>03</small>The third job</th></tr></thead>
+              <tbody>
+              <tr class="bp-user"><th scope="row">User action</th><td><ul><li>What they do first</li><li>What they do next</li></ul></td><td><ul><li>What they do</li></ul></td><td><ul><li>What they do</li></ul></td></tr>
+              <tr class="bp-ev"><th scope="row">Physical evidence</th><td><ul><li>What they see or touch</li></ul></td><td><ul><li>What they see</li></ul></td><td><ul><li>What they see</li></ul></td></tr>
+              <tr class="bp-line"><td colspan="4"><span>Line of interaction</span></td></tr>
+              <tr class="bp-front"><th scope="row">Frontstage</th><td><ul><li>How the product responds</li></ul></td><td><ul><li>How it responds</li></ul></td><td><ul><li>How it responds</li></ul></td></tr>
+              <tr class="bp-line"><td colspan="4"><span>Line of visibility</span></td></tr>
+              <tr class="bp-back"><th scope="row">Backstage</th><td><ul><li>What the systems and people behind it do</li></ul></td><td><ul><li>What happens behind it</li></ul></td><td><ul><li>What happens behind it</li></ul></td></tr>
+              <tr class="bp-impact"><th scope="row">Impact</th><td><ul><li>What it costs the business</li></ul></td><td><ul><li>What it costs</li></ul></td><td><ul><li>What it costs</li></ul></td></tr>
+              <tr class="bp-fix"><th scope="row">The fix</th><td><ul><li>The change that removes it</li></ul></td><td><ul><li>The change</li></ul></td><td><ul><li>The change</li></ul></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Read down a column: what the customer does, what they see, how the product and the systems behind it respond, what it costs, and the fix.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    </div>
+  </section>
+{% include spec-code.html %}

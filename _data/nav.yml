@@ -3,6 +3,8 @@
 # appears everywhere at once.
 #   name: the page's name (menus, cards, breadcrumb trail, page heading)
 #   short: a shorter name for the desktop menu, where space is tight (optional)
+#   menu_under: the address of the desktop menu item that stands for this page too, for a pair of
+#   pages that share one item where space is tight (optional; the phone menu still lists both)
 #   url: the page's address inside the design system (no /design-system prefix)
 #   summary: one line for cards and the phone menu
 #   intro: the page's opening paragraph (pages using the "sub" layout)
@@ -46,6 +48,19 @@ groups:
         url: /demo
         figure: components
         summary: "Every component, built from one stylesheet and one small script, with its code underneath."
+      - name: "Case study page"
+        short: "Case studies"
+        url: /case-study
+        figure_text: "Outcome first"
+        summary: "Every part of a case study page in reading order: the outcome, the details, the key line, the story, the work and the ask."
+        intro: "Every part of a case study page, in the order a reader meets it: the outcome first, then the details, the key line and the story, with the work itself along the way. Placeholder copy throughout."
+      - name: "Case study diagrams"
+        short: "Diagrams"
+        url: /diagrams
+        menu_under: /case-study
+        figure_text: "Readable at a glance"
+        summary: "Stages, bars, before and after, panels, ledgers, animated boards and blueprints: ideas a reader can take in without reading."
+        intro: "The diagrams that carry a case study's ideas, so a reader can follow the story from the pictures alone. Each one is plain markup in a figure, styled by the kit."
 
   - name: "Use it"
     for: "Try the kit live, then plug it into any page."

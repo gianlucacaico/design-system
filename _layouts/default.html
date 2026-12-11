@@ -27,13 +27,14 @@
 </head>
 <body>
 {%- assign here = page.url | remove: '.html' %}
+{%- assign here_under = '' %}{% for g in site.data.nav.groups %}{% for x in g.pages %}{% if x.url == here and x.menu_under %}{% assign here_under = x.menu_under %}{% endif %}{% endfor %}{% endfor %}
 <header class="ds-bar">
   <div class="wrap">
     <a class="ds-mark" href="{{ '/' | relative_url }}"{% if here == '/' %} aria-current="page"{% endif %}><span class="av av-xs" aria-hidden="true"><b>GC</b></span>Design system</a>
     <nav class="ds-links" aria-label="Design system">
-      {%- for g in site.data.nav.groups %}{% for x in g.pages %}
-      <a href="{{ x.url | relative_url }}"{% if here == x.url %} aria-current="page"{% endif %}>{{ x.short | default: x.name }}</a>
-      {%- endfor %}{% endfor %}
+      {%- for g in site.data.nav.groups %}{% for x in g.pages %}{% unless x.menu_under %}
+      <a href="{{ x.url | relative_url }}"{% if here == x.url %} aria-current="page"{% elsif here_under == x.url %} aria-current="true"{% endif %}>{{ x.short | default: x.name }}</a>
+      {%- endunless %}{% endfor %}{% endfor %}
     </nav>
     <a class="ds-home" href="https://gianlucacaico.com/">gianlucacaico.com &rarr;</a>
     <details class="ds-menu">
